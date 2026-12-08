@@ -10,7 +10,27 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked@13.0.0/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/13.0.0/marked.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Artemyx Labs",
+  "legalName": "Artemyx Labs LLC",
+  "url": "https://www.artemyxlabs.com",
+  "email": "hello@artemyxlabs.com",
+  "telephone": "+1-303-775-4260",
+  "foundingDate": "2026-03-06",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "3771 Monarch Street, Unit G",
+    "addressLocality": "Frederick",
+    "addressRegion": "CO",
+    "postalCode": "80516",
+    "addressCountry": "US"
+  }
+}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -75,7 +95,19 @@
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div style="max-width:720px;margin:0 auto;padding:64px 24px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1A1A2E;background:#F5F5F7;line-height:1.7">
+  <h1>Artemyx Labs LLC</h1>
+  <p>AI-native software development, managed services, and venture partnerships. From discovery to production — and beyond.</p>
+  <p>Artemyx Labs is an AI platform services company that operates as both a consulting firm and venture studio. We build production-grade SaaS platforms, provide ongoing managed services, and take equity partnerships in the companies we believe in. Based in Frederick, Colorado, we specialize in multi-tenant SaaS, conversational AI, real-time systems, and platforms built to scale from day one.</p>
+  <h2>Contact</h2>
+  <p>Artemyx Labs LLC<br>
+  3771 Monarch Street, Unit G<br>
+  Frederick, CO 80516<br>
+  Phone: <a href="tel:+13037754260">303.775.4260</a><br>
+  Email: <a href="mailto:hello@artemyxlabs.com">hello@artemyxlabs.com</a></p>
+  <p><a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></p>
+  <p>© 2026 Artemyx Labs LLC</p>
+</div></div>
 <script type="text/babel">
 const { useState, useEffect, useRef } = React;
 
@@ -861,12 +893,25 @@ function LegalPage({ title, markdown, otherTitle, otherPath }) {
           <a href="/" style={{ fontFamily: "'Orbitron', sans-serif", fontSize: 10, fontWeight: 500, letterSpacing: 1.5, textTransform: "uppercase", color: T.muted, textDecoration: "none", padding: "10px 22px", border: `1px solid ${T.rule}` }}>← Back to Home</a>
         </div>
       </main>
-      <footer style={{ padding: isMobile ? "24px" : "28px 64px", borderTop: "1px solid rgba(226,232,240,0.06)", background: T.darkBg, display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 12 : 0, justifyContent: "space-between", alignItems: "center" }}>
+      <footer style={{ padding: isMobile ? "32px 24px" : "36px 64px", borderTop: "1px solid rgba(226,232,240,0.06)", background: T.darkBg, display: "flex", flexDirection: "column", alignItems: isMobile ? "flex-start" : "center", textAlign: isMobile ? "left" : "center", gap: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <ArtemyxIcon size={18} id="legalFooterIcon" />
-          <span style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 600, fontSize: 9, letterSpacing: 2, textTransform: "uppercase", color: "rgba(226,232,240,0.3)" }}>Artemyx Labs, LLC</span>
+          <span style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "rgba(226,232,240,0.85)" }}>Artemyx Labs LLC</span>
         </div>
-        <span style={{ fontSize: 10, color: "rgba(226,232,240,0.2)" }}>© 2026 · Colorado</span>
+        <div style={{ fontSize: 12, lineHeight: 1.8, color: "rgba(226,232,240,0.65)" }}>
+          3771 Monarch Street, Unit G, Frederick, CO 80516<br/>
+          <a href="tel:+13037754260" style={{ color: "rgba(226,232,240,0.65)", textDecoration: "none" }}>303.775.4260</a>
+          {" · "}
+          <a href="mailto:hello@artemyxlabs.com" style={{ color: "rgba(226,232,240,0.65)", textDecoration: "none" }}>hello@artemyxlabs.com</a>
+        </div>
+        <div style={{ fontSize: 12, color: "rgba(226,232,240,0.65)", display: "flex", gap: 8, flexWrap: "wrap", justifyContent: isMobile ? "flex-start" : "center" }}>
+          <a href="/contact/" style={{ color: T.midTeal, textDecoration: "none" }}>Contact</a>
+          <span>·</span>
+          <a href="/privacy/" style={{ color: T.midTeal, textDecoration: "none" }}>Privacy Policy</a>
+          <span>·</span>
+          <a href="/terms/" style={{ color: T.midTeal, textDecoration: "none" }}>Terms of Use</a>
+        </div>
+        <span style={{ fontSize: 11, color: "rgba(226,232,240,0.6)" }}>© 2026 Artemyx Labs LLC. All rights reserved.</span>
       </footer>
     </div>
   );
@@ -909,7 +954,7 @@ function MarketingApp() {
         </div>
         <div className="desktop-nav" style={{ display: "flex", gap: 32, alignItems: "center" }}>
           {["Services", "Portfolio", "About"].map(item => <span key={item} className="nav-link" onClick={() => scrollTo(item.toLowerCase())} style={{ fontFamily: "'Orbitron', sans-serif", fontSize: 9, fontWeight: 500, letterSpacing: 2, textTransform: "uppercase", color: T.muted, cursor: "pointer", transition: "color 0.2s" }}>{item}</span>)}
-          <GradientButton href="mailto:hello@artemyxlabs.com" style={{ padding: "10px 24px", fontSize: 9 }}>Contact Us</GradientButton>
+          <GradientButton href="/contact/" style={{ padding: "10px 24px", fontSize: 9 }}>Contact Us</GradientButton>
         </div>
         <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)} style={{ display: "none", alignItems: "center", justifyContent: "center", width: 40, height: 40, background: "none", border: "none", cursor: "pointer", flexDirection: "column", gap: 5 }}>
           <span style={{ width: 22, height: 2, background: T.ink, transition: "all 0.3s", transform: menuOpen ? "rotate(45deg) translateY(3.5px)" : "none" }} />
@@ -922,7 +967,7 @@ function MarketingApp() {
       {menuOpen && (
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 850, background: "rgba(245,245,247,0.98)", backdropFilter: "blur(20px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 32, animation: "fadeIn 0.25s ease" }}>
           {["Services", "Portfolio", "About"].map(item => <span key={item} onClick={() => scrollTo(item.toLowerCase())} style={{ fontFamily: "'Orbitron', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: 3, textTransform: "uppercase", color: T.ink, cursor: "pointer" }}>{item}</span>)}
-          <GradientButton href="mailto:hello@artemyxlabs.com" onClick={() => setMenuOpen(false)} style={{ marginTop: 16 }}>Contact Us</GradientButton>
+          <GradientButton href="/contact/" onClick={() => setMenuOpen(false)} style={{ marginTop: 16 }}>Contact Us</GradientButton>
         </div>
       )}
 
@@ -1074,12 +1119,14 @@ function MarketingApp() {
             <GradientButton href="mailto:hello@artemyxlabs.com">Contact Us</GradientButton>
             <div style={{ marginTop: 28 }}>
               <div style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 500, fontSize: 12, color: T.teal, marginBottom: 4 }}>hello@artemyxlabs.com</div>
-              <div style={{ fontSize: 12, color: "rgba(226,232,240,0.35)" }}>Colorado</div>
+              <div style={{ fontSize: 12, lineHeight: 1.8, color: "rgba(226,232,240,0.65)" }}>3771 Monarch Street, Unit G</div>
+              <div style={{ fontSize: 12, lineHeight: 1.8, color: "rgba(226,232,240,0.65)" }}>Frederick, CO 80516</div>
+              <div style={{ fontSize: 12, lineHeight: 1.8 }}><a href="tel:+13037754260" style={{ color: "rgba(226,232,240,0.65)", textDecoration: "none" }}>303.775.4260</a></div>
             </div>
           </Reveal>
           <Reveal delay={150}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "rgba(226,232,240,0.06)" }}>
-              {[{ label: "Model", value: "Build · Run · Venture" }, { label: "Specialization", value: "AI-Native SaaS & Platform Development" }, { label: "Portfolio", value: "HypeTix · Nyx AI · Creator Connections · ArcaHQ" }, { label: "Location", value: "Colorado" }].map((item, i) => <div key={i} style={{ padding: "22px", background: "rgba(226,232,240,0.02)" }}>
+              {[{ label: "Model", value: "Build · Run · Venture" }, { label: "Specialization", value: "AI-Native SaaS & Platform Development" }, { label: "Portfolio", value: "HypeTix · Nyx AI · Creator Connections · ArcaHQ" }, { label: "Location", value: "Frederick, Colorado" }].map((item, i) => <div key={i} style={{ padding: "22px", background: "rgba(226,232,240,0.02)" }}>
                 <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: 8, fontWeight: 500, letterSpacing: 2, textTransform: "uppercase", color: T.midTeal, marginBottom: 6 }}>{item.label}</div>
                 <div style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 600, fontSize: 12, color: T.lightText }}>{item.value}</div>
               </div>)}
@@ -1089,12 +1136,25 @@ function MarketingApp() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ padding: isMobile ? "24px" : "28px 64px", borderTop: "1px solid rgba(226,232,240,0.06)", background: T.darkBg, display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 12 : 0, justifyContent: "space-between", alignItems: "center" }}>
+      <footer style={{ padding: isMobile ? "32px 24px" : "36px 64px", borderTop: "1px solid rgba(226,232,240,0.06)", background: T.darkBg, display: "flex", flexDirection: "column", alignItems: isMobile ? "flex-start" : "center", textAlign: isMobile ? "left" : "center", gap: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <ArtemyxIcon size={18} id="footerIcon" />
-          <span style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 600, fontSize: 9, letterSpacing: 2, textTransform: "uppercase", color: "rgba(226,232,240,0.3)" }}>Artemyx Labs, LLC</span>
+          <span style={{ fontFamily: "'Orbitron', sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "rgba(226,232,240,0.85)" }}>Artemyx Labs LLC</span>
         </div>
-        <span style={{ fontSize: 10, color: "rgba(226,232,240,0.2)" }}>© 2026 · Colorado</span>
+        <div style={{ fontSize: 12, lineHeight: 1.8, color: "rgba(226,232,240,0.65)" }}>
+          3771 Monarch Street, Unit G, Frederick, CO 80516<br/>
+          <a href="tel:+13037754260" style={{ color: "rgba(226,232,240,0.65)", textDecoration: "none" }}>303.775.4260</a>
+          {" · "}
+          <a href="mailto:hello@artemyxlabs.com" style={{ color: "rgba(226,232,240,0.65)", textDecoration: "none" }}>hello@artemyxlabs.com</a>
+        </div>
+        <div style={{ fontSize: 12, color: "rgba(226,232,240,0.65)", display: "flex", gap: 8, flexWrap: "wrap", justifyContent: isMobile ? "flex-start" : "center" }}>
+          <a href="/contact/" style={{ color: T.midTeal, textDecoration: "none" }}>Contact</a>
+          <span>·</span>
+          <a href="/privacy/" style={{ color: T.midTeal, textDecoration: "none" }}>Privacy Policy</a>
+          <span>·</span>
+          <a href="/terms/" style={{ color: T.midTeal, textDecoration: "none" }}>Terms of Use</a>
+        </div>
+        <span style={{ fontSize: 11, color: "rgba(226,232,240,0.6)" }}>© 2026 Artemyx Labs LLC. All rights reserved.</span>
       </footer>
 
       {activeStudy && <CaseStudyDetail study={activeStudy} onClose={() => setActiveStudy(null)} />}

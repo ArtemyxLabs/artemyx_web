@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The public marketing site for Artemyx Labs, LLC. Deployed via **Cloudflare Pages**, source managed in **GitHub**. The site is a **single-file React + Babel in-browser app** — no build step, no bundler, no `npm install`. Just one `index.html`.
+The public marketing site for Artemyx Labs LLC. Deployed via **Cloudflare Pages**, source managed in **GitHub**. The site is a **single-file React + Babel in-browser app** — no build step, no bundler, no `npm install`. Just one `index.html`.
 
 **Live URL:** https://artemyxlabs.com  
 **Stack:** Vanilla HTML + inline React 18 (via CDN UMD builds) + Babel Standalone (JSX transpiled in-browser)  
@@ -128,7 +128,7 @@ White background, `borderRadius: 16`, `border: \`1px solid ${T.rule}\``, `boxSha
 
 ## Business Context (for copy/content decisions)
 
-- **Company:** Artemyx Labs, LLC — Colorado LLC, Frederick CO
+- **Company:** Artemyx Labs LLC — Colorado LLC, Frederick CO
 - **Founders:** Chris Johnson (MD, Lead Dev) + Joel Wood (Co-Founder, Biz Dev)
 - **Model:** Build · Run · Venture — custom software platforms, managed retainers, equity stakes
 - **Key differentiator:** Clients own their IP (vs. SaaS lock-in like Salesforce)
